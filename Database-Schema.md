@@ -1,5 +1,3 @@
-# Database Schema
-
 ## 1. Overview
 This document outlines the **database schema** for the Translation Management System, defining **entities, relationships, constraints, and indexing strategies**.
 
