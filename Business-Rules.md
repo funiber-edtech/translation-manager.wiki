@@ -34,9 +34,9 @@ Each **Subject-Language** entry has a **translation status**, used for tracking 
 ## 4. Filtering & Prioritization Logic
 
 ### 4.1 Entry Points for Users
-- **Hybrid Approach:**
-  1. **Super Search Bar** → Allows quick lookup of **Programs, Versions, Subjects, Languages, Volumes**.
-  2. **Landing Pages** → Structured access to:
+Hybrid Approach:
+  - **Super Search Bar** → Allows quick lookup of **Programs, Versions, Subjects, Languages, Volumes**.
+  - **Landing Pages** → Structured access to:
      - **Programs** → View **all versions & subjects**.
      - **Versions** → View **available languages, subjects, and volumes**.
      - **Translations** → Manage translation progress per **subject-language**.
