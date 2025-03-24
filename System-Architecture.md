@@ -1,5 +1,3 @@
-# System Architecture
-
 ## 1. Overview
 This document describes the **architectural design** of the Translation Management System, including **technology stack, system components, deployment strategy, and interactions** between backend, frontend, and database.
 
