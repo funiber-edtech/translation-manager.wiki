@@ -43,7 +43,10 @@ This system allows users to:
 
 ## Documentation  
 
-ToDo
+- **[Business Rules](https://github.com/funiber-edtech/translation-manager/wiki/Business-Rules)**
+- Database Schema
+- System Architecture
+- User Guide
 
 ## Deployment  
 
