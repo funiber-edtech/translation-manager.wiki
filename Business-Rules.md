@@ -70,5 +70,5 @@ Find all subjects in `pt_PT` Volumes 1 & 2 where the translation is missing or o
 - **`timecreated` and `timemodified` timestamps** are included where relevant.
 
 ## 7. Next Steps
-This document serves as the foundation for system implementation.  
+This document serves as the foundation for system implementation.
 Any additional constraints or refinements should be documented before proceeding.
