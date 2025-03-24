@@ -115,14 +115,17 @@ CREATE TABLE languages (
 ### 3.2 **Programs**
 Stores academic programs.
 
+```sql
 CREATE TABLE programs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE NOT NULL
 );
+```
 
 ### 3.3 **Program Localized Names**
 Stores localized names for programs.
 
+```sql
 CREATE TABLE program_localized_names (
     program_id INTEGER NOT NULL,
     language_id INTEGER NOT NULL,
@@ -131,10 +134,12 @@ CREATE TABLE program_localized_names (
     FOREIGN KEY (program_id) REFERENCES programs(id) ON DELETE CASCADE,
     FOREIGN KEY (language_id) REFERENCES languages(id) ON DELETE CASCADE
 );
+```
 
 ### 3.4 **Versions**
 Represents a specific version of a program.
 
+```sql
 CREATE TABLE versions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     program_id INTEGER NOT NULL,
@@ -143,10 +148,12 @@ CREATE TABLE versions (
     timemodified TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (program_id) REFERENCES programs(id) ON DELETE CASCADE
 );
+```
 
 ### 3.5 **Program Version Languages**
 Tracks the languages a program version is offered in, even if no volumes exist.
 
+```sql
 CREATE TABLE program_version_languages (
     version_id INTEGER NOT NULL,
     language_id INTEGER NOT NULL,
@@ -154,14 +161,17 @@ CREATE TABLE program_version_languages (
     FOREIGN KEY (version_id) REFERENCES versions(id) ON DELETE CASCADE,
     FOREIGN KEY (language_id) REFERENCES languages(id) ON DELETE CASCADE
 );
+```
 
 ### 3.6 **Subjects**
 Stores subjects, used across multiple versions.
 
+```sql
 CREATE TABLE subjects (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE NOT NULL
 );
+```
 
 ### 3.7 **Subject Localized Names**
 Stores localized names for subjects.
@@ -177,6 +187,7 @@ CREATE TABLE languages (
 ### 3.8 **Program Version Subjects**
 Links subjects to program versions, with an **order field** to track their sequence.
 
+```sql
 CREATE TABLE program_version_subjects (
     version_id INTEGER NOT NULL,
     subject_id INTEGER NOT NULL,
@@ -185,10 +196,12 @@ CREATE TABLE program_version_subjects (
     FOREIGN KEY (version_id) REFERENCES versions(id) ON DELETE CASCADE,
     FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
 );
+```
 
 ### 3.9 **Volumes**
 Groups subjects within a program version.
 
+```sql
 CREATE TABLE volumes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     version_id INTEGER NOT NULL,
@@ -197,10 +210,12 @@ CREATE TABLE volumes (
     timemodified TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (version_id) REFERENCES versions(id) ON DELETE CASCADE
 );
+```
 
 ### 3.10 **Volume Subjects**
 Links subjects to volumes for structured translation.
 
+```sql
 CREATE TABLE volume_subjects (
     volume_id INTEGER NOT NULL,
     subject_id INTEGER NOT NULL,
@@ -208,26 +223,30 @@ CREATE TABLE volume_subjects (
     FOREIGN KEY (volume_id) REFERENCES volumes(id) ON DELETE CASCADE,
     FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
 );
+```
 
 ### 3.11 **Translations**
 Tracks translation status for each subject-language pair.
 
+```sql
 CREATE TABLE translations (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     subject_id INTEGER NOT NULL,
     language_id INTEGER NOT NULL,
-    version INTEGER DEFAULT NULL,  
-    revision INTEGER DEFAULT NULL,  
+    version INTEGER DEFAULT NULL,
+    revision INTEGER DEFAULT NULL,
     status TEXT NOT NULL CHECK (status IN ('Provisional', 'Pending', 'In Progress', 'Reviewed')),
     timecreated TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     timemodified TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE,
     FOREIGN KEY (language_id) REFERENCES languages(id) ON DELETE CASCADE
 );
+```
 
 ### 3.12 **Users**
 Manually created user accounts with role-based access.
 
+```sql
 CREATE TABLE users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT UNIQUE NOT NULL,
@@ -236,6 +255,7 @@ CREATE TABLE users (
     timecreated TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     timemodified TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+```
 
 ## 4. Indexing Strategy
 Defines the indexes used to optimize **query performance**, including:
