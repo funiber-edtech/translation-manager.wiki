@@ -1,5 +1,3 @@
-# Installation & Deployment Guide
-
 ## 1. Overview
 This guide provides step-by-step instructions for **setting up, configuring, and deploying** the Translation Management System.
 The system runs on **Flask, MySQL, and HTMX**, and is containerized using **Docker** with **Gunicorn and Nginx**.
