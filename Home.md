@@ -44,13 +44,9 @@ This system allows users to:
 ## Documentation
 
 - **[Business Rules](https://github.com/funiber-edtech/translation-manager/wiki/Business-Rules)**
-- Database Schema
-- System Architecture
-- User Guide
-
-## Deployment
-
-ToDo
+- **[Database Schema](https://github.com/funiber-edtech/translation-manager/wiki/Database-Schema)**
+- **[System Architecture](https://github.com/funiber-edtech/translation-manager/wiki/System-Architecture)**
+- **[Installation & Deployment](https://github.com/funiber-edtech/translation-manager/wiki/Installation-&-Deployment)**
 
 ## Contributing
 
